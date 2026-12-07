@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión</title>
+<style>
+  :root {
+    --fondo: #f6f5f2; --tarjeta: #ffffff; --texto: #1d1d1b; --suave: #6b6a66;
+    --borde: #e2e0db; --acento: #2f5bd3;
+    --si: #1f7a4d; --cambios: #b7791f; --despues: #5a5a8c; --no: #b23b3b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 120px; }
+  header h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 6px; }
+  header p { margin: 0 0 4px; color: var(--suave); }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px;
+    padding: 20px; margin-top: 20px; border-left: 5px solid var(--borde); }
+  .tarjeta[data-marca="si"] { border-left-color: var(--si); }
+  .tarjeta[data-marca="cambios"] { border-left-color: var(--cambios); }
+  .tarjeta[data-marca="despues"] { border-left-color: var(--despues); }
+  .tarjeta[data-marca="no"] { border-left-color: var(--no); opacity: .7; }
+  .tarjeta h2 { font-size: 1.2rem; margin: 0 0 8px; }
+  .tarjeta .desc { margin: 0 0 12px; }
+  .tarjeta .imagen img, .tarjeta .imagen svg { max-width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid var(--borde); display: block; margin-bottom: 12px; }
+  dl.datos { margin: 0 0 14px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+  dl.datos dt { color: var(--suave); font-size: .9rem; }
+  dl.datos dd { margin: 0; font-size: .95rem; }
+  .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .botones button { font: inherit; font-size: .95rem; padding: 10px 6px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--borde); background: #fafaf8; color: var(--texto); }
+  .botones button[aria-pressed="true"][data-v="si"] { background: var(--si); color: #fff; border-color: var(--si); }
+  .botones button[aria-pressed="true"][data-v="cambios"] { background: var(--cambios); color: #fff; border-color: var(--cambios); }
+  .botones button[aria-pressed="true"][data-v="despues"] { background: var(--despues); color: #fff; border-color: var(--despues); }
+  .botones button[aria-pressed="true"][data-v="no"] { background: var(--no); color: #fff; border-color: var(--no); }
+  textarea { width: 100%; margin-top: 10px; font: inherit; font-size: .95rem; padding: 10px;
+    border: 1px solid var(--borde); border-radius: 8px; min-height: 64px; resize: vertical; background: #fff; color: var(--texto); }
+  textarea.falta { border-color: var(--cambios); outline: 2px solid rgba(183,121,31,.25); }
+  .aviso { color: var(--cambios); font-size: .85rem; margin: 6px 0 0; display: none; }
+  .tarjeta.falta-nota .aviso { display: block; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: var(--tarjeta);
+    border-top: 1px solid var(--borde); padding: 12px 16px; }
+  .barra div { max-width: 760px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+  .barra span { color: var(--suave); font-size: .9rem; }
+  .barra button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0;
+    background: var(--acento); color: #fff; cursor: pointer; }
+  @media (max-width: 480px) {
+    .botones { grid-template-columns: repeat(2, 1fr); }
+    dl.datos { grid-template-columns: 1fr; }
+    dl.datos dd { margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header id="cabecera"></header>
+  <section id="tarjetas"></section>
+</main>
+<div class="barra"><div><span id="progreso"></span><button id="copiar" type="button">Copiar mis marcas</button></div></div>
+
+<!-- DATOS: Claude reemplaza solo este bloque JSON -->
+<script id="datos" type="application/json">
+{
+  "id": "2026-12-04-limpieza-visual",
+  "titulo": "Frecuencia gemela: hacerlo más limpio",
+  "contexto": "Lo que hoy más carga la página: formularios largos en una sola pantalla, recuadros dentro de recuadros con resplandores de color y mucho texto de apoyo. Son opciones sueltas: marca las que quieras, no hace falta todo junto.",
+  "opciones": [
+    {
+      "id": "pasos-cortos",
+      "titulo": "Un paso por pantalla",
+      "descripcion": "El formulario largo (unos 14 campos seguidos) se parte en pasos cortos de 2 o 3 campos: tu doble, cómo se conectan, tus datos, contacto. La barra de progreso pasa de 3 a 5 puntos. Se siente como una conversación y no como un trámite.",
+      "datos": { "Cambia": "Pantallas de tarjeta y datos", "Se siente": "Ligero, de a poco", "Esfuerzo": "Medio" }
+    },
+    {
+      "id": "campos-linea",
+      "titulo": "Campos de línea, sin cajas",
+      "descripcion": "Los campos dejan de ser cajas oscuras: solo una línea fina abajo, con la etiqueta pequeña arriba. Los menús desplegables igual. Menos bloques de color, más aire entre campo y campo.",
+      "datos": { "Cambia": "Todos los campos", "Se siente": "Ligero, tipo editorial", "Esfuerzo": "Bajo" }
+    },
+    {
+      "id": "un-vidrio",
+      "titulo": "Un solo nivel de vidrio",
+      "descripcion": "Hoy hay tarjetas dentro de tarjetas, bordes brillantes y resplandores de colores detrás. Dejaría un solo panel de vidrio por pantalla, con el borde más tenue, y quitaría los resplandores: queda negro con estrellas y el vidrio resalta más.",
+      "datos": { "Cambia": "Recuadros y fondo interior", "Se siente": "Más calmado", "Esfuerzo": "Bajo" }
+    },
+    {
+      "id": "encabezado",
+      "titulo": "Encabezado mínimo",
+      "descripcion": "En las pantallas de adentro quedaría solo el mini mundo con el nombre a la izquierda. La pastilla de \"Prototipo · nada se guarda\" pasa a una línea chica al final de la página. La barra de progreso pegada arriba, más delgada. Se gana casi una pantalla de espacio en el celular.",
+      "datos": { "Cambia": "Parte de arriba de las pantallas", "Se siente": "Más espacio", "Esfuerzo": "Bajo" }
+    },
+    {
+      "id": "privacidad-corta",
+      "titulo": "Privacidad en una línea",
+      "descripcion": "Las 5 reglas de privacidad dejan de ir como lista larga al principio de tus datos. Quedan en una línea (\"Tus datos están protegidos\") con \"Ver reglas\" que las despliega, y el consentimiento va al final, junto al botón de buscar.",
+      "datos": { "Cambia": "Pantalla de tus datos", "Se siente": "Menos peso al entrar", "Esfuerzo": "Bajo" }
+    },
+    {
+      "id": "resultado-corto",
+      "titulo": "Resultado más corto",
+      "descripcion": "Quito las dos pastillas de leyenda bajo el mundo (ya lo dicen los puntos). La tabla de 10 filas se vuelve un resumen (\"9 de 10 datos coinciden\") con \"Ver detalle\" que la abre. En la lista de dobles solo ciudad y porcentaje; edad y signo salen al elegir uno.",
+      "datos": { "Cambia": "Pantalla de resultado", "Se siente": "Directo al punto", "Esfuerzo": "Medio" }
+    },
+    {
+      "id": "dos-acentos",
+      "titulo": "Menos color: lima y lila",
+      "descripcion": "Quito coral, aqua y verde oscuro de los detalles chicos: el degradado del \"?\", la barra de porcentaje y el aro del avatar. Quedan solo lima y lila, los mismos de botones y puntos. El fondo del inicio sigue siendo el degradado psicodélico.",
+      "datos": { "Cambia": "Detalles de color dentro de la app", "Se siente": "Más coherente", "Esfuerzo": "Bajo" }
+    },
+    {
+      "id": "menos-texto",
+      "titulo": "Menos texto de apoyo",
+      "descripcion": "Hay unos 12 textos explicativos pequeños (\"Los campos con * son obligatorios\", \"Así tu doble te reconoce...\", avisos repetidos). Dejaría solo los que evitan un error y recortaría el resto a una línea. Menos que leer, mismo recorrido.",
+      "datos": { "Cambia": "Textos de apoyo en toda la app", "Se siente": "Más limpio", "Esfuerzo": "Bajo" }
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('datos').textContent);
+  var CLAVE = 'revision:' + D.id;
+  var ETIQ = { si: 'Sí', cambios: 'Con cambios', despues: 'Después', no: 'No' };
+  var estado = {};
+  try { estado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { estado = {}; }
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  document.title = D.titulo;
+  document.getElementById('cabecera').innerHTML =
+    '<h1>' + esc(D.titulo) + '</h1>' + (D.contexto ? '<p>' + esc(D.contexto) + '</p>' : '');
+
+  var cont = document.getElementById('tarjetas');
+  D.opciones.forEach(function (o) {
+    var e = estado[o.id] || (estado[o.id] = { marca: '', nota: '' });
+    var t = document.createElement('article');
+    t.className = 'tarjeta';
+    var img = '';
+    if (o.imagen) {
+      img = o.imagen.trim().indexOf('<svg') === 0
+        ? '<div class="imagen">' + o.imagen + '</div>'
+        : '<div class="imagen"><img src="' + esc(o.imagen) + '" alt=""></div>';
+    }
+    var datos = '';
+    if (o.datos) {
+      datos = '<dl class="datos">' + Object.keys(o.datos).map(function (k) {
+        return '<dt>' + esc(k) + '</dt><dd>' + esc(o.datos[k]) + '</dd>';
+      }).join('') + '</dl>';
+    }
+    t.innerHTML = '<h2>' + esc(o.titulo) + '</h2>' + img +
+      '<p class="desc">' + esc(o.descripcion) + '</p>' + datos +
+      '<div class="botones">' + Object.keys(ETIQ).map(function (v) {
+        return '<button type="button" data-v="' + v + '" aria-pressed="false">' + ETIQ[v] + '</button>';
+      }).join('') + '</div>' +
+      '<textarea placeholder="Nota (obligatoria si es «Con cambios»)"></textarea>' +
+      '<p class="aviso">Escribe qué cambios quieres.</p>';
+    var ta = t.querySelector('textarea');
+    ta.value = e.nota || '';
+    function pintar() {
+      t.dataset.marca = e.marca;
+      t.querySelectorAll('.botones button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.v === e.marca ? 'true' : 'false');
+      });
+      var falta = e.marca === 'cambios' && !e.nota.trim();
+      t.classList.toggle('falta-nota', falta);
+      ta.classList.toggle('falta', falta);
+      progreso();
+    }
+    t.querySelectorAll('.botones button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        e.marca = e.marca === b.dataset.v ? '' : b.dataset.v;
+        guardar(); pintar();
+        if (e.marca === 'cambios' && !e.nota.trim()) ta.focus();
+      });
+    });
+    ta.addEventListener('input', function () { e.nota = ta.value; guardar(); pintar(); });
+    cont.appendChild(t);
+    pintar();
+  });
+
+  function progreso() {
+    var n = D.opciones.filter(function (o) { return estado[o.id] && estado[o.id].marca; }).length;
+    document.getElementById('progreso').textContent = n + ' de ' + D.opciones.length + ' marcadas';
+  }
+
+  function resumen() {
+    var lineas = ['Marcas: ' + D.titulo + ' (' + D.id + ')'];
+    D.opciones.forEach(function (o) {
+      var e = estado[o.id] || {};
+      var l = '- [' + (ETIQ[e.marca] || 'Sin marcar') + '] ' + o.titulo;
+      if (e.nota && e.nota.trim()) l += ' | Nota: ' + e.nota.trim().replace(/\s+/g, ' ');
+      lineas.push(l);
+    });
+    return lineas.join('\n');
+  }
+
+  document.getElementById('copiar').addEventListener('click', function () {
+    var pend = D.opciones.filter(function (o) {
+      var e = estado[o.id]; return e && e.marca === 'cambios' && !e.nota.trim();
+    });
+    if (pend.length) { alert('Falta la nota en: ' + pend.map(function (o) { return o.titulo; }).join(', ')); return; }
+    var txt = resumen(), btn = this;
+    function ok() { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar mis marcas'; }, 1600); }
+    function alterno() {
+      var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { prompt('Copia este texto:', txt); }
+      document.body.removeChild(a);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, alterno);
+    else alterno();
+  });
+})();
+</script>
+</body>
+</html>

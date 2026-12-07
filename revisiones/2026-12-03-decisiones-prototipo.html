@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión</title>
+<style>
+  :root {
+    --fondo: #f6f5f2; --tarjeta: #ffffff; --texto: #1d1d1b; --suave: #6b6a66;
+    --borde: #e2e0db; --acento: #2f5bd3;
+    --si: #1f7a4d; --cambios: #b7791f; --despues: #5a5a8c; --no: #b23b3b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 120px; }
+  header h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 6px; }
+  header p { margin: 0 0 4px; color: var(--suave); }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px;
+    padding: 20px; margin-top: 20px; border-left: 5px solid var(--borde); }
+  .tarjeta[data-marca="si"] { border-left-color: var(--si); }
+  .tarjeta[data-marca="cambios"] { border-left-color: var(--cambios); }
+  .tarjeta[data-marca="despues"] { border-left-color: var(--despues); }
+  .tarjeta[data-marca="no"] { border-left-color: var(--no); opacity: .7; }
+  .tarjeta h2 { font-size: 1.2rem; margin: 0 0 8px; }
+  .tarjeta .desc { margin: 0 0 12px; }
+  .tarjeta .imagen img, .tarjeta .imagen svg { max-width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid var(--borde); display: block; margin-bottom: 12px; }
+  dl.datos { margin: 0 0 14px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+  dl.datos dt { color: var(--suave); font-size: .9rem; }
+  dl.datos dd { margin: 0; font-size: .95rem; }
+  .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .botones button { font: inherit; font-size: .95rem; padding: 10px 6px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--borde); background: #fafaf8; color: var(--texto); }
+  .botones button[aria-pressed="true"][data-v="si"] { background: var(--si); color: #fff; border-color: var(--si); }
+  .botones button[aria-pressed="true"][data-v="cambios"] { background: var(--cambios); color: #fff; border-color: var(--cambios); }
+  .botones button[aria-pressed="true"][data-v="despues"] { background: var(--despues); color: #fff; border-color: var(--despues); }
+  .botones button[aria-pressed="true"][data-v="no"] { background: var(--no); color: #fff; border-color: var(--no); }
+  textarea { width: 100%; margin-top: 10px; font: inherit; font-size: .95rem; padding: 10px;
+    border: 1px solid var(--borde); border-radius: 8px; min-height: 64px; resize: vertical; background: #fff; color: var(--texto); }
+  textarea.falta { border-color: var(--cambios); outline: 2px solid rgba(183,121,31,.25); }
+  .aviso { color: var(--cambios); font-size: .85rem; margin: 6px 0 0; display: none; }
+  .tarjeta.falta-nota .aviso { display: block; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: var(--tarjeta);
+    border-top: 1px solid var(--borde); padding: 12px 16px; }
+  .barra div { max-width: 760px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+  .barra span { color: var(--suave); font-size: .9rem; }
+  .barra button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0;
+    background: var(--acento); color: #fff; cursor: pointer; }
+  @media (max-width: 480px) {
+    .botones { grid-template-columns: repeat(2, 1fr); }
+    dl.datos { grid-template-columns: 1fr; }
+    dl.datos dd { margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header id="cabecera"></header>
+  <section id="tarjetas"></section>
+</main>
+<div class="barra"><div><span id="progreso"></span><button id="copiar" type="button">Copiar mis marcas</button></div></div>
+
+<!-- DATOS: Claude reemplaza solo este bloque JSON -->
+<script id="datos" type="application/json">
+{
+  "id": "2026-12-03-decisiones-prototipo",
+  "titulo": "Frecuencia gemela: decisiones del prototipo",
+  "contexto": "Lo que puse provisional en el prototipo. Marca qué se queda, qué cambia y qué va para después, antes de armar la versión que guarda datos reales.",
+  "opciones": [
+    {
+      "id": "nombre",
+      "titulo": "Nombre: Frecuencia gemela",
+      "descripcion": "Nombre provisional. Evita «doble sonoro» y cualquier palabra de la app de música para que no parezca oficial. Si quieres otro, escríbelo en la nota.",
+      "imagen": "",
+      "datos": { "Alternativas": "Eco gemelo, Mitad sonora, Misma onda", "Cambia": "Solo texto y logo" }
+    },
+    {
+      "id": "paleta",
+      "titulo": "Paleta ciruela, coral y aqua con grano",
+      "descripcion": "Fondo ciruela muy oscuro, texto lila claro, coral para lo importante y aqua de apoyo, con grano encima. Toma la onda iridiscente de la tarjeta pero se aleja del verde lima de la app.",
+      "imagen": "<svg viewBox='0 0 240 60' xmlns='http://www.w3.org/2000/svg'><rect width='60' height='60' fill='#170f22'/><rect x='60' width='60' height='60' fill='#f1ebfb'/><rect x='120' width='60' height='60' fill='#ff8a6b'/><rect x='180' width='60' height='60' fill='#7fe3d2'/></svg>",
+      "datos": { "Tipografía": "Unbounded + DM Sans" }
+    },
+    {
+      "id": "mundo",
+      "titulo": "El mundito lo haces tú",
+      "descripcion": "Reemplazar el globo provisional (hecho con código) por uno tuyo: iridiscente, borroso, con grano. Puede ser imagen fija o un loop corto de After Effects exportado a video.",
+      "imagen": "",
+      "datos": { "Formato": "PNG 1200x1200 o MP4/WebM en loop", "Herramienta": "Photoshop o After Effects" }
+    },
+    {
+      "id": "confirmar",
+      "titulo": "Los dos confirman antes de ver el Instagram",
+      "descripcion": "El correo solo dice ciudad, edad, signo y el % de coincidencia. Nombre e Instagram aparecen cuando los dos dicen «sí es». Si uno dice «no coincide», el match desaparece.",
+      "imagen": "",
+      "datos": { "Protege de": "Gente buscando a otros a propósito" }
+    },
+    {
+      "id": "datos-obligatorios",
+      "titulo": "Datos obligatorios: ciudad, edad, signo y fecha de registro",
+      "descripcion": "Son los que más ayudan a encontrar a la persona. El horario de escucha queda opcional. Artistas, género y canción en común también obligatorios, porque son la mejor pista.",
+      "imagen": "",
+      "datos": { "Opcional": "Horario, captura" }
+    },
+    {
+      "id": "captura",
+      "titulo": "La captura es opcional y los datos se llenan a mano",
+      "descripcion": "La imagen queda como respaldo y se tapa la foto de perfil. Leer la captura automáticamente (OCR, que la página lea el texto de la imagen) sería más cómodo pero falla con fondos así; lo dejaría para después.",
+      "imagen": "",
+      "datos": { "Después": "Lectura automática de la captura" }
+    },
+    {
+      "id": "umbral",
+      "titulo": "Avisar desde 75% de coincidencia",
+      "descripcion": "Abajo de eso no se manda correo. Con 75% basta que coincidan la fecha de registro, la canción y casi todo lo demás. Más alto = menos avisos falsos, pero se pierden matches donde alguien escribió algo distinto.",
+      "imagen": "",
+      "datos": { "Ajustable": "Sí, después de ver datos reales" }
+    },
+    {
+      "id": "mayores",
+      "titulo": "Solo mayores de 18",
+      "descripcion": "Casilla obligatoria en el registro. Como la tarjeta ya trae la edad del doble, también se puede esconder cualquier match donde alguno tenga menos de 18.",
+      "imagen": "",
+      "datos": { "Por qué": "La página conecta desconocidos" }
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('datos').textContent);
+  var CLAVE = 'revision:' + D.id;
+  var ETIQ = { si: 'Sí', cambios: 'Con cambios', despues: 'Después', no: 'No' };
+  var estado = {};
+  try { estado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { estado = {}; }
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  document.title = D.titulo;
+  document.getElementById('cabecera').innerHTML =
+    '<h1>' + esc(D.titulo) + '</h1>' + (D.contexto ? '<p>' + esc(D.contexto) + '</p>' : '');
+
+  var cont = document.getElementById('tarjetas');
+  D.opciones.forEach(function (o) {
+    var e = estado[o.id] || (estado[o.id] = { marca: '', nota: '' });
+    var t = document.createElement('article');
+    t.className = 'tarjeta';
+    var img = '';
+    if (o.imagen) {
+      img = o.imagen.trim().indexOf('<svg') === 0
+        ? '<div class="imagen">' + o.imagen + '</div>'
+        : '<div class="imagen"><img src="' + esc(o.imagen) + '" alt=""></div>';
+    }
+    var datos = '';
+    if (o.datos) {
+      datos = '<dl class="datos">' + Object.keys(o.datos).map(function (k) {
+        return '<dt>' + esc(k) + '</dt><dd>' + esc(o.datos[k]) + '</dd>';
+      }).join('') + '</dl>';
+    }
+    t.innerHTML = '<h2>' + esc(o.titulo) + '</h2>' + img +
+      '<p class="desc">' + esc(o.descripcion) + '</p>' + datos +
+      '<div class="botones">' + Object.keys(ETIQ).map(function (v) {
+        return '<button type="button" data-v="' + v + '" aria-pressed="false">' + ETIQ[v] + '</button>';
+      }).join('') + '</div>' +
+      '<textarea placeholder="Nota (obligatoria si es «Con cambios»)"></textarea>' +
+      '<p class="aviso">Escribe qué cambios quieres.</p>';
+    var ta = t.querySelector('textarea');
+    ta.value = e.nota || '';
+    function pintar() {
+      t.dataset.marca = e.marca;
+      t.querySelectorAll('.botones button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.v === e.marca ? 'true' : 'false');
+      });
+      var falta = e.marca === 'cambios' && !e.nota.trim();
+      t.classList.toggle('falta-nota', falta);
+      ta.classList.toggle('falta', falta);
+      progreso();
+    }
+    t.querySelectorAll('.botones button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        e.marca = e.marca === b.dataset.v ? '' : b.dataset.v;
+        guardar(); pintar();
+        if (e.marca === 'cambios' && !e.nota.trim()) ta.focus();
+      });
+    });
+    ta.addEventListener('input', function () { e.nota = ta.value; guardar(); pintar(); });
+    cont.appendChild(t);
+    pintar();
+  });
+
+  function progreso() {
+    var n = D.opciones.filter(function (o) { return estado[o.id] && estado[o.id].marca; }).length;
+    document.getElementById('progreso').textContent = n + ' de ' + D.opciones.length + ' marcadas';
+  }
+
+  function resumen() {
+    var lineas = ['Marcas: ' + D.titulo + ' (' + D.id + ')'];
+    D.opciones.forEach(function (o) {
+      var e = estado[o.id] || {};
+      var l = '- [' + (ETIQ[e.marca] || 'Sin marcar') + '] ' + o.titulo;
+      if (e.nota && e.nota.trim()) l += ' | Nota: ' + e.nota.trim().replace(/\s+/g, ' ');
+      lineas.push(l);
+    });
+    return lineas.join('\n');
+  }
+
+  document.getElementById('copiar').addEventListener('click', function () {
+    var pend = D.opciones.filter(function (o) {
+      var e = estado[o.id]; return e && e.marca === 'cambios' && !e.nota.trim();
+    });
+    if (pend.length) { alert('Falta la nota en: ' + pend.map(function (o) { return o.titulo; }).join(', ')); return; }
+    var txt = resumen(), btn = this;
+    function ok() { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar mis marcas'; }, 1600); }
+    function alterno() {
+      var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { prompt('Copia este texto:', txt); }
+      document.body.removeChild(a);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, alterno);
+    else alterno();
+  });
+})();
+</script>
+</body>
+</html>
