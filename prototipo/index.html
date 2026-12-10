@@ -259,6 +259,7 @@ button.prow.on span{color:var(--ink)}
 .dr span{text-align:right}
 .dr b,.dr small,.dr span{text-align:center}
 .wait{font-size:17px;line-height:1.3;text-align:center}
+.leg{font-size:11.5px;color:var(--soft);line-height:1.3;margin-top:2px}
 /* titulo del inicio: Rubik Mono One en dos renglones, texto de apoyo chico y angosto */
 #hero .oval{width:min(1000px,100%)}
 #hero h1{font-family:"Rubik Mono One",Poppins,sans-serif;font-weight:400;font-size:clamp(10px,3.6vw,34px);line-height:1.35;letter-spacing:0;text-wrap:nowrap}
@@ -446,7 +447,7 @@ $("#sharedF").innerHTML=`
  <label>Artista en común *<input id="a1" required value="${esc(ME.shared.a1)}"></label>
  <label>Otro artista *<input id="a2" required value="${esc(ME.shared.a2)}"></label>
  <label class="full">Top género que comparten *<input id="gen" required value="${esc(ME.shared.gen)}"></label>
- <label>Canción que los dos repitieron *<input id="cancion" required value="${esc(ME.shared.cancion)}"></label>
+ <label>Canción que los dos repitieron *<input id="cancion" required value="${esc(ME.shared.cancion)}"><small class="leg">Escríbela tal cual está en tu captura.</small></label>
  <label>Más de cuántas veces *<input id="veces" required type="number" inputmode="numeric" value="${ME.shared.veces}"></label>`;
 $("#name").value=ME.name;$("#ig").value=ME.ig;$("#mail").value=ME.mail;
 
